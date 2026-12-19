@@ -11,18 +11,18 @@ It is a single file, `index.html`, with no build step and no dependencies.
 
 ## Make it yours
 
-Everything personal lives in the `CONFIG` block at the top of the `<script>` in `index.html`:
+All site content (contact details, prices, projects, stats, testimonials) lives in `content.json`. You can edit it two ways:
 
-- `whatsapp`: your number in international format, digits only (enables the floating WhatsApp button and the form's WhatsApp fallback)
-- `email`: your contact email
-- `formspreeId`: optional, sends form submissions to your inbox through Formspree
-- `socials`: Instagram, X, Telegram and GitHub links (empty ones are hidden)
-- `projects`, `plans`: portfolio cards and pricing (confirm the prices before going live)
-- `stats`, `testimonials`: leave empty until you have real numbers and real quotes; the sections stay hidden
+- **Admin page:** open `/admin.html` on the live site, change anything, press **Publish**. It commits `content.json` to GitHub and Vercel redeploys in a minute or two. First time only: paste a GitHub fine-grained token with *Contents: Read and write* on this repo. It is saved only in your browser.
+- **By hand:** edit `content.json` directly on GitHub.
+
+Items marked `"sample": true` show a SAMPLE label on the site. Untick Sample (or set it to `false`) once the content is real.
 
 ## Project layout
 
 ```
-index.html     The whole site (HTML, CSS and a small script)
+index.html     The public site (HTML, CSS and a small script)
+admin.html     Private-by-token editor for content.json (not indexed by search engines)
+content.json   Contact details, prices, projects, stats, testimonials
 og-image.png   Preview image shown when the link is shared
 ```

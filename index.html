@@ -173,6 +173,8 @@
     .plan li::before { content: "✓ "; color: var(--purple); font-weight: 800; }
     .plan .btn { text-align: center; }
 
+    .sample-note { text-align: center; color: #ffcf7a; font-size: .8rem; margin-top: 10px; }
+    .sample-tag { font-size: .65rem; font-weight: 800; color: #100c20; background: #ffcf7a; padding: 1px 7px; border-radius: 20px; margin-left: 4px; }
     .quote p { font-style: italic; color: var(--text); }
     .quote cite { display: block; margin-top: 12px; color: var(--muted); font-size: .85rem; font-style: normal; }
 
@@ -456,55 +458,17 @@
   </a>
 
   <script>
-    /* =====================================================
-       EDIT THIS BLOCK — everything you need to personalise
-       ===================================================== */
+    /* Site content lives in content.json (edit it with admin.html).
+       These defaults only show if content.json can't be loaded. */
     const CONFIG = {
-      // WhatsApp number in international format, digits only (e.g. "2348012345678")
-      whatsapp: "",
-      // Where enquiries should land by email
-      email: "",
-      // Optional: your Formspree form ID (e.g. "xyzabcde") to get form submissions in your inbox.
-      // If left empty, the form opens WhatsApp (or email) with the message pre-filled.
-      formspreeId: "",
-
-      // Social links — leave a value empty to hide it
-      socials: {
-        Instagram: "",
-        X: "",
-        Telegram: "",
-        GitHub: "https://github.com/benny1w"
-      },
-
-      // Stats strip — leave the array empty to hide it. Only add numbers that are true.
-      stats: [
-        // { value: "10+", label: "Projects shipped" },
-      ],
-
-      // Testimonials — leave empty to hide the section. Only add real quotes with permission.
-      testimonials: [
-        // { text: "Delivered fast and exactly what I wanted.", name: "Client name", role: "Business" },
-      ],
-
-      // Portfolio — replace with your own projects. "url" is optional.
-      projects: [
-        { name: "FluxSMM", desc: "A social media marketing panel for Nigerian businesses with orders, wallet and an admin backend.", tags: ["Node.js", "Full-stack", "Payments"], url: "", color: "#6844c4" },
-        { name: "PulseChat", desc: "A WhatsApp-style chat app that works as an installable PWA, with real-time messaging and calls.", tags: ["PWA", "Real-time", "Calls"], url: "", color: "#1f8f6a" },
-        { name: "AutoBoss AI", desc: "A business toolkit for Nigerian companies with a business dashboard and AI-written marketing content.", tags: ["SaaS", "AI", "Dashboard"], url: "", color: "#b0486e" }
-      ],
-
-      // Pricing — CONFIRM THESE before going live. priceUsd is optional.
-      plans: [
-        { name: "Starter", price: "From ₦150,000", priceUsd: "≈ $100", items: ["1-page landing site", "Mobile-friendly design", "Contact form + WhatsApp", "Deployed online"], featured: false },
-        { name: "Business", price: "From ₦400,000", priceUsd: "≈ $270", items: ["Multi-page website", "Custom design", "SEO basics", "Admin-friendly updates", "30 days support"], featured: true },
-        { name: "Custom", price: "Let's talk", priceUsd: "", items: ["Web apps and SaaS", "Bots and automation", "Logins, payments, dashboards", "Ongoing support"], featured: false }
-      ]
+      whatsapp: "", email: "", formspreeId: "",
+      socials: {}, stats: [], testimonials: [], projects: [], plans: []
     };
-    /* ===================================================== */
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+    function boot() {
     $("year").textContent = new Date().getFullYear();
 
     // Mobile menu
@@ -547,13 +511,14 @@
     if (CONFIG.stats.length) {
       $("stats").hidden = false;
       $("stats").innerHTML = CONFIG.stats.map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+      if (CONFIG.stats.some((s) => s.sample)) $("stats").insertAdjacentHTML("afterend", '<p class="sample-note">Sample numbers for testing. Replace before launch.</p>');
     }
 
     // Testimonials
     if (CONFIG.testimonials.length) {
       $("testimonials").hidden = false;
       $("quoteGrid").innerHTML = CONFIG.testimonials.map((t) => `
-        <article class="card quote"><p>“${esc(t.text)}”</p><cite>${esc(t.name)}${t.role ? ", " + esc(t.role) : ""}</cite></article>`).join("");
+        <article class="card quote"><p>“${esc(t.text)}”</p><cite>${esc(t.name)}${t.role ? ", " + esc(t.role) : ""}${t.sample ? ' <span class="sample-tag">SAMPLE</span>' : ""}</cite></article>`).join("");
     }
 
     // Socials
@@ -624,6 +589,12 @@
     } else {
       revealEls.forEach((el) => el.classList.add("in"));
     }
+    }
+
+    fetch("content.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}))
+      .then((data) => { Object.assign(CONFIG, data); boot(); });
   </script>
 </body>
 </html>
