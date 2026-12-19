@@ -103,6 +103,7 @@
       <button class="btn" id="publish" type="button">Publish</button>
       <button class="btn-ghost" id="download" type="button">Download JSON</button>
       <button class="btn-ghost" id="reload" type="button">Reload live</button>
+      <button class="btn-ghost" id="test" type="button">Test connection</button>
       <span id="status" role="status"></span>
     </div>
   </div>
@@ -237,6 +238,12 @@
       URL.revokeObjectURL(a.href);
     });
 
+    async function ghError(res) {
+      let msg = "";
+      try { msg = (await res.json()).message || ""; } catch (e) {}
+      return `GitHub said ${res.status}${msg ? ": " + msg : ""}`;
+    }
+
     const toB64 = (str) => btoa(unescape(encodeURIComponent(str)));
 
     $("publish").addEventListener("click", async () => {
@@ -251,18 +258,37 @@
         let sha;
         const cur = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
         if (cur.ok) sha = (await cur.json()).sha;
-        else if (cur.status !== 404) throw new Error(cur.status === 401 ? "Token not accepted" : "GitHub error " + cur.status);
+        else if (cur.status !== 404) throw new Error(await ghError(cur));
 
         const put = await fetch(url, {
           method: "PUT",
           headers: Object.assign({ "Content-Type": "application/json" }, headers),
           body: JSON.stringify({ message: "Update site content from admin", content: toB64(json), branch, sha })
         });
-        if (!put.ok) throw new Error(put.status === 403 || put.status === 404 ? "Token can't write to this repo (needs Contents: Read and write)" : "GitHub error " + put.status);
+        if (!put.ok) throw new Error(await ghError(put));
         setStatus("Published! Vercel will redeploy in a minute or two.", "ok");
       } catch (e) {
         setStatus("Publish failed: " + e.message, "err");
       } finally { $("publish").disabled = false; }
+    });
+
+    $("test").addEventListener("click", async () => {
+      const token = $("token").value.trim(), owner = $("owner").value.trim(), repo = $("repo").value.trim(), branch = $("branch").value.trim() || "main";
+      if (!token) { setStatus("Paste your GitHub token first.", "err"); return; }
+      const headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" };
+      setStatus("Testing…");
+      try {
+        const u = await fetch("https://api.github.com/user", { headers });
+        if (!u.ok) throw new Error("Token not accepted. " + await ghError(u));
+        const who = (await u.json()).login;
+        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}`, { headers });
+        if (!r.ok) throw new Error(`Token belongs to "${who}" but can't see ${owner}/${repo}. Create the token while logged in as the repo owner (or a collaborator) and select this repo. ` + await ghError(r));
+        const info = await r.json();
+        if (!info.permissions || !info.permissions.push) throw new Error(`Token (${who}) can see ${owner}/${repo} but has no write access. Set Contents to Read and write.`);
+        const b = await fetch(`https://api.github.com/repos/${owner}/${repo}/branches/${encodeURIComponent(branch)}`, { headers });
+        if (!b.ok) throw new Error(`Branch "${branch}" not found. ` + await ghError(b));
+        setStatus(`All good. Logged in as ${who}, can write to ${owner}/${repo} on ${branch}.`, "ok");
+      } catch (e) { setStatus(e.message, "err"); }
     });
 
     loadLive();
