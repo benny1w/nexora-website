@@ -1,14 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d19">
-  <meta name="description" content="Nexora turns creative ideas into digital experiences.">
+  <meta name="description" content="Nexora is a digital studio that builds websites, web apps, bots and SaaS products for businesses that want to grow.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NEXORA — Build What's Next">
-  <meta property="og:description" content="Nexora turns creative ideas into digital experiences.">
+  <meta property="og:description" content="Websites, web apps, bots and SaaS products built fast and built to grow.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEXORA — Build What's Next">
+  <meta name="twitter:description" content="Websites, web apps, bots and SaaS products built fast and built to grow.">
+  <meta name="twitter:image" content="og-image.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080d19'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='700' text-anchor='middle' font-family='system-ui,sans-serif' fill='%239b7aff'%3EN%3C/text%3E%3C/svg%3E">
   <title>NEXORA — Build What's Next</title>
   <style>
@@ -20,7 +24,10 @@
       --purple: #9b7aff;
       --text: #f5f6ff;
       --muted: #aab3c7;
+      --line: #ffffff12;
     }
+
+    [hidden] { display: none !important; }
 
     html { scroll-behavior: smooth; }
 
@@ -32,26 +39,40 @@
     }
 
     a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
 
     .container { width: min(1080px, 90%); margin: auto; }
 
     header {
-      padding: 20px 0;
-      border-bottom: 1px solid #ffffff12;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 16px 0;
+      background: #080d19e6;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 
     .logo { font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; }
     .logo span { color: var(--purple); }
 
     .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: .9rem; }
     .nav-links a:hover { color: white; }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid #ffffff30;
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
 
     .btn {
       display: inline-block;
@@ -61,11 +82,15 @@
       background: var(--purple);
       color: #100c20;
       font-weight: 750;
+      font-size: 1rem;
+      font-family: inherit;
       cursor: pointer;
       transition: transform .2s, filter .2s;
     }
 
     .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .btn-outline { color: white; background: transparent; border: 1px solid #ffffff35; }
 
     .hero {
       text-align: center;
@@ -88,58 +113,164 @@
     h1 span { color: var(--purple); }
     .hero p { max-width: 590px; margin: 22px auto 28px; color: var(--muted); font-size: 1.05rem; }
     .hero .btn { margin: 4px; }
-    .btn-outline { color: white; background: transparent; border: 1px solid #ffffff35; }
 
-    section { padding: 65px 0; scroll-margin-top: 20px; }
+    section { padding: 65px 0; scroll-margin-top: 70px; }
     .section-title { text-align: center; font-size: 2rem; margin-bottom: 12px; }
     .section-desc { color: var(--muted); text-align: center; margin-bottom: 35px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      padding: 0 0 20px;
+    }
+    .stat { text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 10px; }
+    .stat b { display: block; font-size: 1.8rem; color: var(--purple); }
+    .stat span { color: var(--muted); font-size: .85rem; }
 
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
     .card {
       background: var(--panel);
-      border: 1px solid #ffffff12;
+      border: 1px solid var(--line);
       border-radius: 17px;
       padding: 26px;
       transition: transform .2s, border-color .2s;
     }
-
     .card:hover { transform: translateY(-5px); border-color: #9b7aff70; }
     .card .icon { font-size: 1.8rem; }
     .card h3 { margin: 13px 0 8px; }
     .card p { color: var(--muted); font-size: .92rem; }
+
+    .work-thumb {
+      height: 130px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffffd0;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tags span { font-size: .72rem; color: #c6b6ff; background: #9b7aff18; border: 1px solid #9b7aff35; padding: 2px 9px; border-radius: 20px; }
+    .work-link { display: inline-block; margin-top: 12px; font-size: .88rem; color: var(--purple); }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+    .step { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 24px; counter-increment: step; }
+    .step::before { content: "0" counter(step); display: block; color: var(--purple); font-weight: 900; font-size: 1.5rem; margin-bottom: 8px; }
+    .step h3 { margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: .9rem; }
+
+    .plan { display: flex; flex-direction: column; }
+    .plan.featured { border-color: var(--purple); background: linear-gradient(160deg, #1b1840, var(--panel)); }
+    .plan .badge { align-self: flex-start; font-size: .72rem; background: var(--purple); color: #100c20; font-weight: 800; padding: 2px 10px; border-radius: 20px; margin-bottom: 6px; }
+    .plan .price { font-size: 1.9rem; font-weight: 900; margin: 8px 0 2px; }
+    .plan .usd { color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+    .plan ul { list-style: none; margin-bottom: 20px; flex: 1; }
+    .plan li { color: var(--muted); font-size: .92rem; padding: 4px 0; }
+    .plan li::before { content: "✓ "; color: var(--purple); font-weight: 800; }
+    .plan .btn { text-align: center; }
+
+    .quote p { font-style: italic; color: var(--text); }
+    .quote cite { display: block; margin-top: 12px; color: var(--muted); font-size: .85rem; font-style: normal; }
 
     .about {
       max-width: 720px;
       margin: auto;
       text-align: center;
       background: linear-gradient(130deg, #151d32, #111023);
-      border: 1px solid #ffffff12;
+      border: 1px solid var(--line);
       border-radius: 20px;
       padding: 35px 25px;
     }
-
     .about p { color: var(--muted); margin: 14px 0 23px; }
 
-    footer {
-      text-align: center;
-      padding: 28px 0;
-      color: #8993aa;
-      border-top: 1px solid #ffffff12;
-      font-size: .85rem;
+    .faq { max-width: 760px; margin: auto; display: grid; gap: 10px; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+    summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--purple); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin-top: 10px; font-size: .94rem; }
+
+    .contact-wrap { max-width: 640px; margin: auto; }
+    form { display: grid; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    label { display: grid; gap: 6px; font-size: .88rem; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      background: #0b1222;
+      color: var(--text);
+      border: 1px solid #ffffff20;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-note { text-align: center; font-size: .9rem; min-height: 1.3em; }
+    .form-note.ok { color: #7ee2a8; }
+    .form-note.err { color: #ff9b9b; }
+    .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+    .alt-contact { text-align: center; margin-top: 18px; color: var(--muted); font-size: .92rem; }
+    .alt-contact a { color: var(--purple); }
+
+    footer { padding: 34px 0 28px; color: #8993aa; border-top: 1px solid var(--line); font-size: .85rem; text-align: center; }
+    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; }
+    .socials a:hover { color: white; }
+
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px #0008;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .card, .wa-float { transition: none; }
     }
 
-    .reveal { animation: appear .8s ease both; }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .cards { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 650px) {
-      .nav-links { gap: 12px; font-size: .82rem; }
+      .menu-btn { display: block; }
       .nav-cta { display: none; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: #0b1222;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 5%;
+        font-size: 1rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
       .hero { padding: 75px 0 60px; }
-      .cards { grid-template-columns: 1fr; }
+      .cards, .steps { grid-template-columns: 1fr; }
       section { padding: 48px 0; }
       h1 { letter-spacing: -1.5px; }
     }
@@ -149,67 +280,165 @@
   <header>
     <nav class="container">
       <a class="logo" href="#home">NEX<span>ORA</span></a>
-      <div class="nav-links">
+      <div class="nav-links" id="navLinks">
         <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
         <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
       </div>
       <a class="btn nav-cta" href="#contact">Contact us ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </nav>
   </header>
 
   <main>
-    <section class="hero reveal" id="home">
-      <div class="container">
+    <section class="hero" id="home">
+      <div class="container reveal">
         <span class="eyebrow">✦ YOUR NEXT BIG IDEA STARTS HERE</span>
         <h1>Small ideas.<br><span>Big impact.</span></h1>
-        <p>We turn creative ideas into digital experiences that look amazing, work beautifully, and stand out from the crowd.</p>
-        <a class="btn" href="#services">Explore what we do ↗</a>
-        <a class="btn btn-outline" href="#about">Discover Nexora</a>
+        <p>We build websites, web apps, bots and SaaS products that look amazing, work beautifully and help your business grow.</p>
+        <a class="btn" href="#work">See our work ↗</a>
+        <a class="btn btn-outline" href="#contact">Start a project</a>
       </div>
     </section>
 
+    <div class="container"><div class="stats reveal" id="stats" hidden></div></div>
+
     <section id="services">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title">What we bring to the table</h2>
         <p class="section-desc">Simple solutions. Serious potential.</p>
 
         <div class="cards">
           <article class="card">
             <div class="icon">💻</div>
-            <h3>Web Design</h3>
-            <p>Beautiful, responsive websites that look great on phones, tablets, and computers.</p>
+            <h3>Websites &amp; Landing Pages</h3>
+            <p>Fast, responsive sites for businesses, brands and personal projects that look great on any phone or computer.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🧩</div>
+            <h3>Web Apps &amp; SaaS</h3>
+            <p>Full-stack products with logins, dashboards, payments and databases, built to handle real users.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🤖</div>
+            <h3>Bots &amp; Automation</h3>
+            <p>Telegram and WhatsApp bots, auto-replies and workflows that save you hours every week.</p>
           </article>
           <article class="card">
             <div class="icon">⚡</div>
             <h3>Digital Ideas</h3>
-            <p>Fresh concepts and smart digital experiences designed to make life easier.</p>
+            <p>Got a rough concept? We help shape it into a clear plan and a working product.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🎨</div>
+            <h3>UI Design</h3>
+            <p>Clean, modern interfaces that are easy to use and make your brand look professional.</p>
           </article>
           <article class="card">
             <div class="icon">🚀</div>
             <h3>Growth</h3>
-            <p>A solid starting point for turning your next big idea into something real.</p>
+            <p>Launch support, performance tuning and improvements after go-live so your product keeps getting better.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <section id="work">
+      <div class="container reveal">
+        <h2 class="section-title">Selected work</h2>
+        <p class="section-desc">Things we've built and shipped.</p>
+        <div class="cards" id="workGrid"></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container reveal">
+        <h2 class="section-title">How we work</h2>
+        <p class="section-desc">Clear steps, no surprises.</p>
+        <div class="steps">
+          <div class="step"><h3>Idea</h3><p>You tell us what you want to build and who it's for. We ask the right questions.</p></div>
+          <div class="step"><h3>Design</h3><p>We sketch the pages and flow and share them with you before any code is written.</p></div>
+          <div class="step"><h3>Build</h3><p>We develop it in stages and you see progress along the way, not just at the end.</p></div>
+          <div class="step"><h3>Launch</h3><p>We deploy it, test it on real devices and stay on hand to fix and improve.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container reveal">
+        <h2 class="section-title">Simple pricing</h2>
+        <p class="section-desc">Pick a starting point. Every project gets a clear quote before we begin.</p>
+        <div class="cards" id="pricingGrid"></div>
+      </div>
+    </section>
+
+    <section id="testimonials" hidden>
+      <div class="container reveal">
+        <h2 class="section-title">What clients say</h2>
+        <p class="section-desc">Real words from people we've worked with.</p>
+        <div class="cards" id="quoteGrid"></div>
+      </div>
+    </section>
+
     <section id="about">
-      <div class="container">
+      <div class="container reveal">
         <div class="about">
           <span class="eyebrow">THE NEXORA VISION</span>
           <h2>Built for what's next.</h2>
-          <p>Great things don't always start big. Nexora is about combining creativity, technology, and ambition to build experiences worth remembering.</p>
+          <p>Great things don't always start big. Nexora is about combining creativity, technology and ambition to build experiences worth remembering.</p>
           <a class="btn" href="#contact">Let's connect ↗</a>
         </div>
       </div>
     </section>
 
+    <section id="faq">
+      <div class="container reveal">
+        <h2 class="section-title">Questions, answered</h2>
+        <p class="section-desc">The things people ask us most.</p>
+        <div class="faq">
+          <details><summary>How long does a project take?</summary><p>A landing page or simple website usually takes a few days. Web apps and SaaS products take a few weeks depending on features. We give you a timeline in the quote.</p></details>
+          <details><summary>How much will it cost?</summary><p>See the packages above for starting prices. Anything custom gets a fixed quote after we understand what you need.</p></details>
+          <details><summary>How do payments work?</summary><p>We take a deposit to start and the balance when you're happy with the result. Details are agreed upfront in writing or on WhatsApp.</p></details>
+          <details><summary>Will it work on phones?</summary><p>Yes. Every site and app we build is mobile-first and tested on real phones.</p></details>
+          <details><summary>Do you offer support after launch?</summary><p>Yes. We fix bugs after go-live and can keep improving your product on an ongoing basis.</p></details>
+          <details><summary>Can you work with what I already have?</summary><p>Yes. We can redesign an existing site, add features to your app or connect it to tools you already use.</p></details>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title">Got an idea?</h2>
-        <p class="section-desc">Your next chapter could start right here.</p>
-        <div style="text-align:center">
-          <button class="btn" id="contactBtn">Let's get started ↗</button>
+        <p class="section-desc">Tell us about it. We reply fast.</p>
+        <div class="contact-wrap">
+          <form id="contactForm" novalidate>
+            <label>Your name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>Email or WhatsApp number
+              <input type="text" name="contact" autocomplete="email" required>
+            </label>
+            <label>What do you need?
+              <select name="service">
+                <option>Website or landing page</option>
+                <option>Web app or SaaS</option>
+                <option>Bot or automation</option>
+                <option>UI design</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label>Tell us about your project
+              <textarea name="message" required></textarea>
+            </label>
+            <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn" type="submit" id="sendBtn">Send message ↗</button>
+            <p class="form-note" id="formNote" role="status"></p>
+          </form>
+          <p class="alt-contact">Prefer chat? <a id="waLink" href="#contact">Message us on WhatsApp</a> or <a id="mailLink" href="#contact">send an email</a>.</p>
         </div>
       </div>
     </section>
@@ -217,16 +446,184 @@
 
   <footer>
     <div class="container">
+      <div class="socials" id="socials"></div>
       © <span id="year"></span> NEXORA. Built for what's next.
     </div>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+  <a class="wa-float" id="waFloat" href="#contact" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.39 4 15.03c0 2.12.55 4.19 1.6 6.02L4 29l8.17-1.57a12 12 0 0 0 3.87.64C22.67 28.07 28 22.68 28 16.04 28 9.4 22.68 3 16.04 3zm0 22.05c-1.2 0-2.38-.2-3.5-.6l-.5-.18-4.85.93.96-4.72-.22-.5a9.9 9.9 0 0 1-1.53-5.3c0-5.5 4.48-9.96 10-9.96 5.5 0 9.97 4.46 9.97 9.96s-4.48 10.37-10.33 10.37zm5.77-7.45c-.32-.16-1.87-.92-2.16-1.02-.29-.11-.5-.16-.7.16-.2.31-.8 1.02-.99 1.23-.18.2-.36.23-.68.08-.32-.16-1.33-.49-2.54-1.57-.94-.84-1.57-1.87-1.75-2.18-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.19.2-.32.31-.53.1-.2.05-.4-.03-.55-.08-.16-.7-1.7-.97-2.32-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.55.08-.84.4-.29.31-1.1 1.07-1.1 2.62 0 1.54 1.13 3.03 1.28 3.24.16.2 2.2 3.35 5.33 4.7.74.32 1.32.51 1.78.66.75.24 1.43.2 1.97.12.6-.09 1.87-.76 2.13-1.5.26-.73.26-1.36.18-1.5-.08-.13-.29-.2-.6-.36z"/></svg>
+  </a>
 
-    document.getElementById("contactBtn").addEventListener("click", () => {
-      alert("Thanks for stopping by! Add your email or WhatsApp link here to let visitors contact you.");
+  <script>
+    /* =====================================================
+       EDIT THIS BLOCK — everything you need to personalise
+       ===================================================== */
+    const CONFIG = {
+      // WhatsApp number in international format, digits only (e.g. "2348012345678")
+      whatsapp: "",
+      // Where enquiries should land by email
+      email: "",
+      // Optional: your Formspree form ID (e.g. "xyzabcde") to get form submissions in your inbox.
+      // If left empty, the form opens WhatsApp (or email) with the message pre-filled.
+      formspreeId: "",
+
+      // Social links — leave a value empty to hide it
+      socials: {
+        Instagram: "",
+        X: "",
+        Telegram: "",
+        GitHub: "https://github.com/benny1w"
+      },
+
+      // Stats strip — leave the array empty to hide it. Only add numbers that are true.
+      stats: [
+        // { value: "10+", label: "Projects shipped" },
+      ],
+
+      // Testimonials — leave empty to hide the section. Only add real quotes with permission.
+      testimonials: [
+        // { text: "Delivered fast and exactly what I wanted.", name: "Client name", role: "Business" },
+      ],
+
+      // Portfolio — replace with your own projects. "url" is optional.
+      projects: [
+        { name: "FluxSMM", desc: "A social media marketing panel for Nigerian businesses with orders, wallet and an admin backend.", tags: ["Node.js", "Full-stack", "Payments"], url: "", color: "#6844c4" },
+        { name: "PulseChat", desc: "A WhatsApp-style chat app that works as an installable PWA, with real-time messaging and calls.", tags: ["PWA", "Real-time", "Calls"], url: "", color: "#1f8f6a" },
+        { name: "AutoBoss AI", desc: "A business toolkit for Nigerian companies with a business dashboard and AI-written marketing content.", tags: ["SaaS", "AI", "Dashboard"], url: "", color: "#b0486e" }
+      ],
+
+      // Pricing — CONFIRM THESE before going live. priceUsd is optional.
+      plans: [
+        { name: "Starter", price: "From ₦150,000", priceUsd: "≈ $100", items: ["1-page landing site", "Mobile-friendly design", "Contact form + WhatsApp", "Deployed online"], featured: false },
+        { name: "Business", price: "From ₦400,000", priceUsd: "≈ $270", items: ["Multi-page website", "Custom design", "SEO basics", "Admin-friendly updates", "30 days support"], featured: true },
+        { name: "Custom", price: "Let's talk", priceUsd: "", items: ["Web apps and SaaS", "Bots and automation", "Logins, payments, dashboards", "Ongoing support"], featured: false }
+      ]
+    };
+    /* ===================================================== */
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    $("year").textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = $("menuBtn"), navLinks = $("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open);
+      menuBtn.textContent = open ? "✕" : "☰";
     });
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      }
+    });
+
+    // Portfolio
+    $("workGrid").innerHTML = CONFIG.projects.map((p) => `
+      <article class="card">
+        <div class="work-thumb" style="background:linear-gradient(135deg, ${esc(p.color || "#6844c4")}, #0b1222)">${esc(p.name.slice(0, 2).toUpperCase())}</div>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        ${p.url ? `<a class="work-link" href="${esc(p.url)}" target="_blank" rel="noopener">View project ↗</a>` : ""}
+      </article>`).join("");
+
+    // Pricing
+    $("pricingGrid").innerHTML = CONFIG.plans.map((p) => `
+      <article class="card plan${p.featured ? " featured" : ""}">
+        ${p.featured ? '<span class="badge">Most popular</span>' : ""}
+        <h3>${esc(p.name)}</h3>
+        <div class="price">${esc(p.price)}</div>
+        <div class="usd">${esc(p.priceUsd || "")}</div>
+        <ul>${p.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+        <a class="btn ${p.featured ? "" : "btn-outline"}" href="#contact">Get started</a>
+      </article>`).join("");
+
+    // Stats
+    if (CONFIG.stats.length) {
+      $("stats").hidden = false;
+      $("stats").innerHTML = CONFIG.stats.map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+    }
+
+    // Testimonials
+    if (CONFIG.testimonials.length) {
+      $("testimonials").hidden = false;
+      $("quoteGrid").innerHTML = CONFIG.testimonials.map((t) => `
+        <article class="card quote"><p>“${esc(t.text)}”</p><cite>${esc(t.name)}${t.role ? ", " + esc(t.role) : ""}</cite></article>`).join("");
+    }
+
+    // Socials
+    $("socials").innerHTML = Object.entries(CONFIG.socials)
+      .filter(([, url]) => url)
+      .map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`)
+      .join("") + (CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">Email</a>` : "");
+
+    // WhatsApp + email links
+    const waBase = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}` : "";
+    const waLink = $("waLink"), waFloat = $("waFloat"), mailLink = $("mailLink");
+    if (waBase) {
+      const hello = encodeURIComponent("Hi Nexora, I'd like to talk about a project.");
+      waLink.href = waFloat.href = `${waBase}?text=${hello}`;
+      waLink.target = "_blank"; waLink.rel = "noopener";
+    } else {
+      waFloat.hidden = true;
+      waLink.removeAttribute("href");
+    }
+    if (CONFIG.email) mailLink.href = `mailto:${CONFIG.email}`; else mailLink.removeAttribute("href");
+
+    // Contact form
+    const form = $("contactForm"), note = $("formNote"), sendBtn = $("sendBtn");
+    const setNote = (msg, cls) => { note.textContent = msg; note.className = "form-note " + (cls || ""); };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      if (d.website) return; // honeypot caught a bot
+      if (!d.name.trim() || !d.contact.trim() || !d.message.trim()) {
+        setNote("Please fill in your name, contact and message.", "err");
+        return;
+      }
+      const text = `Hi Nexora, I'm ${d.name.trim()}.\nService: ${d.service}\n\n${d.message.trim()}\n\nContact: ${d.contact.trim()}`;
+
+      if (CONFIG.formspreeId) {
+        sendBtn.disabled = true; setNote("Sending…");
+        try {
+          const res = await fetch(`https://formspree.io/f/${CONFIG.formspreeId}`, {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({ name: d.name, contact: d.contact, service: d.service, message: d.message })
+          });
+          if (!res.ok) throw new Error("bad response");
+          form.reset();
+          setNote("Thanks! Your message is in and we'll get back to you soon.", "ok");
+        } catch (err) {
+          setNote("Couldn't send right now. Please try WhatsApp or email instead.", "err");
+        } finally { sendBtn.disabled = false; }
+      } else if (waBase) {
+        window.open(`${waBase}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        setNote("Opening WhatsApp with your message…", "ok");
+      } else if (CONFIG.email) {
+        window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Project enquiry from " + d.name.trim())}&body=${encodeURIComponent(text)}`;
+        setNote("Opening your email app…", "ok");
+      } else {
+        setNote("Contact details haven't been set up yet. Please check back soon.", "err");
+      }
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("in"));
+    }
   </script>
 </body>
 </html>
