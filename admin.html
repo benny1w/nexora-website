@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080d19">
+  <title>Nexora Admin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#080d19; --panel:#121a2c; --purple:#9b7aff; --text:#f5f6ff; --muted:#aab3c7; --line:#ffffff18; }
+    [hidden] { display: none !important; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 90px; }
+    .wrap { width: min(860px, 92%); margin: auto; }
+    h1 { font-size: 1.5rem; padding: 22px 0 4px; }
+    h1 span { color: var(--purple); }
+    .sub { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+    h2 { font-size: 1.1rem; margin-bottom: 12px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    label { display: grid; gap: 5px; font-size: .8rem; color: var(--muted); margin-bottom: 10px; }
+    input, textarea, select { width: 100%; background: #0b1222; color: var(--text); border: 1px solid #ffffff22; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: .95rem; }
+    textarea { min-height: 90px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .item { border: 1px dashed #ffffff25; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .item h3 { font-size: .9rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .check { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .check input { width: auto; }
+    button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; }
+    .btn { background: var(--purple); color: #100c20; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid #ffffff35; }
+    .btn-danger { background: transparent; color: #ff9b9b; border: 1px solid #ff9b9b55; padding: 5px 10px; font-size: .8rem; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #0b1222f2; border-top: 1px solid var(--line); padding: 12px 0; z-index: 10; }
+    .bar .wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    #status { flex: 1; font-size: .88rem; min-width: 160px; }
+    .ok { color: #7ee2a8; } .err { color: #ff9b9b; }
+    .help { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+    .help a { color: var(--purple); }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NEX<span>ORA</span> admin</h1>
+    <p class="sub">Change prices, projects and contact details. Press <b>Publish</b> and the live site updates within a minute or two.</p>
+
+    <div class="panel">
+      <h2>Publishing connection</h2>
+      <div class="row">
+        <label>GitHub token <input type="password" id="token" placeholder="github_pat_..." autocomplete="off"></label>
+        <label>Branch to publish to <input type="text" id="branch" value="main"></label>
+      </div>
+      <div class="row">
+        <label>GitHub owner <input type="text" id="owner" value="benny1w"></label>
+        <label>Repository <input type="text" id="repo" value="nexora-website"></label>
+      </div>
+      <p class="help">Saved only in this browser. Needs a fine-grained token with <b>Contents: Read and write</b> on this repo. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create one here</a>. Without it you can still edit and use <b>Download JSON</b>.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Contact</h2>
+      <div class="row">
+        <label>WhatsApp number (digits only, with country code) <input type="text" data-k="whatsapp"></label>
+        <label>Email <input type="text" data-k="email"></label>
+      </div>
+      <label>Formspree ID (optional) <input type="text" data-k="formspreeId"></label>
+      <div class="row">
+        <label>Instagram link <input type="text" data-s="Instagram"></label>
+        <label>X link <input type="text" data-s="X"></label>
+        <label>Telegram link <input type="text" data-s="Telegram"></label>
+        <label>GitHub link <input type="text" data-s="GitHub"></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Pricing plans</h2>
+      <div id="plans"></div>
+      <button class="btn-ghost" id="addPlan" type="button">+ Add plan</button>
+    </div>
+
+    <div class="panel">
+      <h2>Projects</h2>
+      <div id="projects"></div>
+      <button class="btn-ghost" id="addProject" type="button">+ Add project</button>
+    </div>
+
+    <div class="panel">
+      <h2>Stats strip</h2>
+      <div id="stats"></div>
+      <button class="btn-ghost" id="addStat" type="button">+ Add stat</button>
+      <p class="help">Leave none to hide the strip. Tick "Sample" while testing so the site labels them as sample content.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Testimonials</h2>
+      <div id="quotes"></div>
+      <button class="btn-ghost" id="addQuote" type="button">+ Add testimonial</button>
+      <p class="help">Leave none to hide the section. Untick "Sample" only for real quotes.</p>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap">
+      <button class="btn" id="publish" type="button">Publish</button>
+      <button class="btn-ghost" id="download" type="button">Download JSON</button>
+      <button class="btn-ghost" id="reload" type="button">Reload live</button>
+      <span id="status" role="status"></span>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let data = { socials: {}, stats: [], testimonials: [], projects: [], plans: [] };
+
+    const setStatus = (msg, cls) => { const s = $("status"); s.textContent = msg; s.className = cls || ""; };
+    const store = {
+      get: (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    ["token", "branch", "owner", "repo"].forEach((id) => {
+      const saved = store.get("nx_" + id);
+      if (saved) $(id).value = saved;
+      $(id).addEventListener("input", () => store.set("nx_" + id, $(id).value.trim()));
+    });
+
+    function draw() {
+      document.querySelectorAll("[data-k]").forEach((el) => { el.value = data[el.dataset.k] || ""; });
+      document.querySelectorAll("[data-s]").forEach((el) => { el.value = (data.socials || {})[el.dataset.s] || ""; });
+
+      $("plans").innerHTML = data.plans.map((p, i) => `
+        <div class="item" data-i="${i}">
+          <h3>Plan ${i + 1} <button class="btn-danger" type="button" data-del="plans" data-i="${i}">Remove</button></h3>
+          <div class="row">
+            <label>Name <input data-f="name" value="${esc(p.name)}"></label>
+            <label>Price (naira) <input data-f="price" value="${esc(p.price)}"></label>
+          </div>
+          <label>Price in dollars (optional) <input data-f="priceUsd" value="${esc(p.priceUsd)}"></label>
+          <label>What's included (one per line) <textarea data-f="items">${esc((p.items || []).join("\n"))}</textarea></label>
+          <label class="check"><input type="checkbox" data-f="featured" ${p.featured ? "checked" : ""}> Mark as most popular</label>
+        </div>`).join("");
+
+      $("projects").innerHTML = data.projects.map((p, i) => `
+        <div class="item" data-i="${i}">
+          <h3>Project ${i + 1} <button class="btn-danger" type="button" data-del="projects" data-i="${i}">Remove</button></h3>
+          <div class="row">
+            <label>Name <input data-f="name" value="${esc(p.name)}"></label>
+            <label>Link (optional) <input data-f="url" value="${esc(p.url)}"></label>
+          </div>
+          <label>Description <textarea data-f="desc">${esc(p.desc)}</textarea></label>
+          <div class="row">
+            <label>Tags (comma separated) <input data-f="tags" value="${esc((p.tags || []).join(", "))}"></label>
+            <label>Card colour <input type="color" data-f="color" value="${esc(p.color || "#6844c4")}"></label>
+          </div>
+        </div>`).join("");
+
+      $("stats").innerHTML = data.stats.map((s, i) => `
+        <div class="item" data-i="${i}">
+          <h3>Stat ${i + 1} <button class="btn-danger" type="button" data-del="stats" data-i="${i}">Remove</button></h3>
+          <div class="row">
+            <label>Number <input data-f="value" value="${esc(s.value)}"></label>
+            <label>Label <input data-f="label" value="${esc(s.label)}"></label>
+          </div>
+          <label class="check"><input type="checkbox" data-f="sample" ${s.sample ? "checked" : ""}> Sample (still testing)</label>
+        </div>`).join("");
+
+      $("quotes").innerHTML = data.testimonials.map((t, i) => `
+        <div class="item" data-i="${i}">
+          <h3>Testimonial ${i + 1} <button class="btn-danger" type="button" data-del="testimonials" data-i="${i}">Remove</button></h3>
+          <label>Quote <textarea data-f="text">${esc(t.text)}</textarea></label>
+          <div class="row">
+            <label>Name <input data-f="name" value="${esc(t.name)}"></label>
+            <label>Role <input data-f="role" value="${esc(t.role)}"></label>
+          </div>
+          <label class="check"><input type="checkbox" data-f="sample" ${t.sample ? "checked" : ""}> Sample (still testing)</label>
+        </div>`).join("");
+    }
+
+    // Read every field on the page back into `data`
+    function collect() {
+      document.querySelectorAll("[data-k]").forEach((el) => { data[el.dataset.k] = el.value.trim(); });
+      data.socials = {};
+      document.querySelectorAll("[data-s]").forEach((el) => { data.socials[el.dataset.s] = el.value.trim(); });
+
+      const pull = (boxId, mapFn) => [...$(boxId).querySelectorAll(".item")].map((it) => {
+        const f = {};
+        it.querySelectorAll("[data-f]").forEach((el) => { f[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value.trim(); });
+        return mapFn(f);
+      });
+
+      data.plans = pull("plans", (f) => ({ name: f.name, price: f.price, priceUsd: f.priceUsd, items: f.items.split("\n").map((x) => x.trim()).filter(Boolean), featured: !!f.featured }));
+      data.projects = pull("projects", (f) => ({ name: f.name, desc: f.desc, tags: f.tags.split(",").map((x) => x.trim()).filter(Boolean), url: f.url, color: f.color }));
+      data.stats = pull("stats", (f) => ({ value: f.value, label: f.label, sample: !!f.sample }));
+      data.testimonials = pull("quotes", (f) => ({ text: f.text, name: f.name, role: f.role, sample: !!f.sample }));
+      return data;
+    }
+
+    // Buttons that add or remove items
+    const blank = {
+      plans: () => ({ name: "New plan", price: "From ₦0", priceUsd: "", items: ["Feature one"], featured: false }),
+      projects: () => ({ name: "New project", desc: "", tags: [], url: "", color: "#6844c4" }),
+      stats: () => ({ value: "0", label: "Label", sample: true }),
+      testimonials: () => ({ text: "", name: "", role: "", sample: true })
+    };
+    [["addPlan", "plans"], ["addProject", "projects"], ["addStat", "stats"], ["addQuote", "testimonials"]].forEach(([btn, key]) => {
+      $(btn).addEventListener("click", () => { collect(); data[key].push(blank[key]()); draw(); });
+    });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-del]");
+      if (!b) return;
+      collect();
+      data[b.dataset.del].splice(Number(b.dataset.i), 1);
+      draw();
+    });
+
+    async function loadLive() {
+      setStatus("Loading…");
+      try {
+        const r = await fetch("content.json?t=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) throw new Error("not found");
+        data = Object.assign({ socials: {}, stats: [], testimonials: [], projects: [], plans: [] }, await r.json());
+        draw();
+        setStatus("Loaded the current live content.", "ok");
+      } catch (e) {
+        draw();
+        setStatus("Couldn't load content.json. Start from the empty form or open this page from the live site.", "err");
+      }
+    }
+    $("reload").addEventListener("click", loadLive);
+
+    $("download").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(collect(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "content.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    const toB64 = (str) => btoa(unescape(encodeURIComponent(str)));
+
+    $("publish").addEventListener("click", async () => {
+      const token = $("token").value.trim(), owner = $("owner").value.trim(), repo = $("repo").value.trim(), branch = $("branch").value.trim() || "main";
+      if (!token) { setStatus("Paste your GitHub token first.", "err"); return; }
+      const json = JSON.stringify(collect(), null, 2) + "\n";
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/content.json`;
+      const headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" };
+      $("publish").disabled = true;
+      setStatus("Publishing…");
+      try {
+        let sha;
+        const cur = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (cur.ok) sha = (await cur.json()).sha;
+        else if (cur.status !== 404) throw new Error(cur.status === 401 ? "Token not accepted" : "GitHub error " + cur.status);
+
+        const put = await fetch(url, {
+          method: "PUT",
+          headers: Object.assign({ "Content-Type": "application/json" }, headers),
+          body: JSON.stringify({ message: "Update site content from admin", content: toB64(json), branch, sha })
+        });
+        if (!put.ok) throw new Error(put.status === 403 || put.status === 404 ? "Token can't write to this repo (needs Contents: Read and write)" : "GitHub error " + put.status);
+        setStatus("Published! Vercel will redeploy in a minute or two.", "ok");
+      } catch (e) {
+        setStatus("Publish failed: " + e.message, "err");
+      } finally { $("publish").disabled = false; }
+    });
+
+    loadLive();
+  </script>
+</body>
+</html>

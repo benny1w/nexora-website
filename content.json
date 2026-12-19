@@ -1,0 +1,30 @@
+{
+  "whatsapp": "2349045380888",
+  "email": "gbadebo876@gmail.com",
+  "formspreeId": "",
+  "socials": {
+    "Instagram": "",
+    "X": "",
+    "Telegram": "",
+    "GitHub": "https://github.com/benny1w"
+  },
+  "stats": [
+    { "value": "10+", "label": "Projects shipped", "sample": true },
+    { "value": "5", "label": "Happy clients", "sample": true },
+    { "value": "24h", "label": "Average reply time", "sample": true }
+  ],
+  "testimonials": [
+    { "text": "Sample testimonial: delivered fast and the site looks exactly how I imagined it.", "name": "Sample Client", "role": "Business owner", "sample": true },
+    { "text": "Sample testimonial: great communication and the app works smoothly on my phone.", "name": "Sample Client", "role": "Startup founder", "sample": true }
+  ],
+  "projects": [
+    { "name": "FluxSMM", "desc": "A social media marketing panel for Nigerian businesses with orders, wallet and an admin backend.", "tags": ["Node.js", "Full-stack", "Payments"], "url": "", "color": "#6844c4" },
+    { "name": "PulseChat", "desc": "A WhatsApp-style chat app that works as an installable PWA, with real-time messaging and calls.", "tags": ["PWA", "Real-time", "Calls"], "url": "", "color": "#1f8f6a" },
+    { "name": "AutoBoss AI", "desc": "A business toolkit for Nigerian companies with a business dashboard and AI-written marketing content.", "tags": ["SaaS", "AI", "Dashboard"], "url": "", "color": "#b0486e" }
+  ],
+  "plans": [
+    { "name": "Starter", "price": "From ₦150,000", "priceUsd": "≈ $100", "items": ["1-page landing site", "Mobile-friendly design", "Contact form + WhatsApp", "Deployed online"], "featured": false },
+    { "name": "Business", "price": "From ₦400,000", "priceUsd": "≈ $270", "items": ["Multi-page website", "Custom design", "SEO basics", "Admin-friendly updates", "30 days support"], "featured": true },
+    { "name": "Custom", "price": "Let's talk", "priceUsd": "", "items": ["Web apps and SaaS", "Bots and automation", "Logins, payments, dashboards", "Ongoing support"], "featured": false }
+  ]
+}
